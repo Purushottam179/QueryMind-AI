@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 
 import pytest
+from sqlalchemy.exc import OperationalError
 
 from database import initializer
 from utils.config import AppSettings, get_settings
@@ -85,13 +86,13 @@ def test_ensure_database_initialized_falls_back_to_temp_on_readonly_fs(
 
     real_seed = initializer.seed_sample_database
 
-    def _mock_seed(path: str | Path, *, force: bool = False) -> Path:
+    def _mock_seed_oserror(path: str | Path, *, force: bool = False) -> Path:
         p = Path(path)
         if "readonly_dir" in p.as_posix():
             raise PermissionError("Read-only deployment mount")
         return real_seed(p, force=force)
 
-    monkeypatch.setattr(initializer, "seed_sample_database", _mock_seed)
+    monkeypatch.setattr(initializer, "seed_sample_database", _mock_seed_oserror)
 
     settings = AppSettings(
         database_url=f"sqlite:///{readonly_target.as_posix()}",
@@ -106,6 +107,35 @@ def test_ensure_database_initialized_falls_back_to_temp_on_readonly_fs(
         assert "retail_analytics.db" in mgr.database_url
     finally:
         mgr.dispose()
+
+    # Streamlit Cloud mounts often raise SQLAlchemy OperationalError during CREATE TABLE
+    cloud_target = tmp_path / "cloud_readonly_dir" / "retail_analytics.db"
+    cloud_fallback = tmp_path / "writable_temp_sql"
+    monkeypatch.setattr(initializer.tempfile, "gettempdir", lambda: str(cloud_fallback))
+
+    def _mock_seed_operational_error(path: str | Path, *, force: bool = False) -> Path:
+        p = Path(path)
+        if "cloud_readonly_dir" in p.as_posix():
+            raise OperationalError(
+                "CREATE TABLE customers (...)",
+                {},
+                Exception("attempt to write a readonly database"),
+            )
+        return real_seed(p, force=force)
+
+    monkeypatch.setattr(initializer, "seed_sample_database", _mock_seed_operational_error)
+
+    cloud_settings = AppSettings(
+        database_url=f"sqlite:///{cloud_target.as_posix()}",
+        auto_seed_sample_db=True,
+    )
+    cloud_mgr = initializer.create_connection_manager(cloud_settings)
+    try:
+        ok, _ = cloud_mgr.test_connection()
+        assert ok is True
+        assert (cloud_fallback / "querymind_ai" / "retail_analytics.db").exists()
+    finally:
+        cloud_mgr.dispose()
 
 
 def test_sensitive_data_filter_redacts_keys_and_db_passwords() -> None:

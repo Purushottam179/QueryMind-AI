@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from database.initializer import resolve_sample_database_url
 from frontend.state import (
     AppServices,
     is_clarification_bypassed,
@@ -219,7 +220,8 @@ def _render_database_settings(services: AppServices) -> None:
     if mode == "Built-in Sample Retail SQLite":
         if st.button("Reconnect Sample Retail DB", type="primary", key="settings_connect_sample"):
             try:
-                switch_database_connection(services, services.settings.database_url)
+                sample_url = resolve_sample_database_url(services.settings)
+                switch_database_connection(services, sample_url)
                 st.success("Connected to sample retail_analytics.db.")
                 st.rerun()
             except DatabaseConnectionError as exc:
