@@ -1,0 +1,195 @@
+/* QUERYMIND AI - Modern Dark Navy & Blue SaaS Dashboard Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --qm-bg: #0B1120;
+    --qm-surface: #111827;
+    --qm-card: #131C31;
+    --qm-card-hover: #18233C;
+    --qm-border: rgba(59, 130, 246, 0.22);
+    --qm-border-subtle: rgba(148, 163, 184, 0.16);
+    --qm-blue: #3B82F6;
+    --qm-cyan: #38BDF8;
+    --qm-emerald: #10B981;
+    --qm-amber: #F59E0B;
+    --qm-red: #EF4444;
+    --qm-text: #F8FAFC;
+    --qm-muted: #94A3B8;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+code, pre, .stCode, textarea[aria-label*="SQL"] {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+.stApp {
+    background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.14), transparent 38%),
+                radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.10), transparent 35%),
+                var(--qm-bg);
+}
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0D1526 0%, #090F1C 100%);
+    border-right: 1px solid var(--qm-border-subtle);
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 1240px;
+}
+
+/* Header Banner */
+.qm-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.15rem 1.4rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(15, 23, 42, 0.92));
+    border: 1px solid var(--qm-border);
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+    margin-bottom: 1.25rem;
+}
+
+.qm-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.qm-hero h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--qm-text);
+}
+
+.qm-hero p {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.92rem;
+    color: var(--qm-muted);
+}
+
+/* SaaS Cards */
+.qm-card {
+    padding: 1.1rem 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(19, 28, 49, 0.95), rgba(15, 23, 42, 0.95));
+    border: 1px solid var(--qm-border-subtle);
+    box-shadow: 0 4px 18px rgba(2, 6, 23, 0.35);
+    margin-bottom: 0.9rem;
+}
+
+.qm-card-title {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--qm-cyan);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.qm-card-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--qm-text);
+    line-height: 1.2;
+}
+
+.qm-card-sub {
+    font-size: 0.84rem;
+    color: var(--qm-muted);
+    margin-top: 0.25rem;
+}
+
+/* Clarification Card */
+.clarification-banner {
+    padding: 1.1rem 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(19, 28, 49, 0.96));
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-bottom: 1rem;
+}
+
+.sql-preview-banner {
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(19, 28, 49, 0.96));
+    border: 1px solid rgba(59, 130, 246, 0.38);
+    margin-bottom: 0.9rem;
+}
+
+/* Status Pills */
+.status-pill {
+    display: inline-block;
+    padding: 0.24rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-right: 0.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.pill-info {
+    background: rgba(59, 130, 246, 0.16);
+    color: #93C5FD;
+    border: 1px solid rgba(59, 130, 246, 0.38);
+}
+
+.pill-warn {
+    background: rgba(245, 158, 11, 0.16);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.38);
+}
+
+.pill-success {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.38);
+}
+
+.pill-error {
+    background: rgba(239, 68, 68, 0.16);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.38);
+}
+
+/* Button Polish */
+.stButton > button {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+/* Metrics */
+div[data-testid="stMetric"] {
+    background: rgba(19, 28, 49, 0.85);
+    border: 1px solid var(--qm-border-subtle);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    font-weight: 600;
+    font-size: 0.9rem;
+}

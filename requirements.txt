@@ -1,0 +1,24 @@
+# Web Interface
+streamlit>=1.36.0
+
+# Database Connectivity
+sqlalchemy>=2.0.30
+
+# LLM Integration (Official Groq SDK + OpenAI-Compatible SDK)
+groq>=0.11.0
+openai>=1.40.0
+
+# SQL Parsing, AST Validation & Optimization
+sqlglot>=25.0.0
+
+# Data Processing & Interactive Visualizations
+pandas>=2.2.0
+plotly>=5.22.0
+
+# Configuration & Domain Validation
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.1
+
+# Automated Testing
+pytest>=8.2.0
